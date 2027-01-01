@@ -3,6 +3,7 @@
 import { useAuth } from "@/app/AuthContext";
 import api from "@/lib/api";
 import { User } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 type Thought = {
@@ -21,6 +22,7 @@ export default function Me() {
       const res = await api(`/api/thoughts/me`, {
         credentials: "include",
       });
+
       const json = await res.json();
       setMyThoughts(json.thoughts);
       console.log(json.thoughts);
@@ -35,7 +37,13 @@ export default function Me() {
         <User /> {user?.username}
       </p>
       <div className="flex flex-col gap-6">
-        <p>Posts</p>
+        <Link
+          href="/dashboard/posts"
+          className="bg-green-600 w-max px-4 py-2 rounded-lg"
+        >
+          View Posts
+        </Link>
+
         <div className="flex flex-col gap-6">
           {myThoughts !== null &&
             myThoughts?.map((t: Thought) => {

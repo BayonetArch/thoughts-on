@@ -63,7 +63,7 @@ export default function AuthButtons() {
       <div
         className="flex gap-2 items-center hover:cursor-pointer hover:bg-gray-700 p-2 rounded"
         onClick={() => {
-          router.push("/me");
+          router.push("/account");
         }}
       >
         <User /> <span>{user?.username}</span>
